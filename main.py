@@ -68,6 +68,13 @@ def 묶기(남김):
             결과[분류][2] = 값
     return 결과
 
+def 내보내기(합계, 경로="결과.csv"):
+    """분류별 합계를 새 CSV 파일로 저장한다."""
+    with open(경로, "w", encoding="utf-8-sig", newline="") as f:
+        쓰기 = csv.writer(f)
+        쓰기.writerow(["분류", "합계"])
+        for 분류, 값 in sorted(합계.items(), key=lambda x: -x[1]):
+            쓰기.writerow([분류, 값])
 
 def 표_찍기(제목, 표, 단위=""):
     """분류별 숫자 하나를 큰 값부터 줄 세워 찍는다."""
@@ -84,7 +91,9 @@ def 분석하고_출력하기(남김, 설정):
     표_찍기("분류별 합계", {k: v[0] for k, v in 묶음.items()}, 단위)
     표_찍기("분류별 건수", {k: v[1] for k, v in 묶음.items()}, "건")
     표_찍기("분류별 최댓값", {k: v[2] for k, v in 묶음.items()}, 단위)
-
+    내보내기({k: v[0] for k, v in 묶음.items()})
+    print()
+    print("분류별 합계를 결과.csv 로 저장했습니다")
     print()
     if len(남김) > 0:
         전체합 = 0
